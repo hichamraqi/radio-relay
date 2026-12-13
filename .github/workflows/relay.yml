@@ -25,7 +25,7 @@ jobs:
 
       - name: Relay the station to Icecast at 32 kbps
         env:
-          ICECAST_URL: ${{ secrets.ICECAST_URL }}
+          ICECAST_URL: ${{ secrets.ICECAST_RELAY_URL }}
           SOURCE_URL: ${{ vars.SOURCE_URL }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
