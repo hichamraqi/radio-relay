@@ -23,7 +23,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
 
-      - name: Relay the station to Icecast at 32 kbps
+      - name: Relay the station to Icecast at 64 kbps
         env:
           ICECAST_URL: ${{ secrets.ICECAST_RELAY_URL }}
           SOURCE_URL: ${{ vars.SOURCE_URL }}
@@ -54,7 +54,7 @@ jobs:
             echo "connecting to $SRC ($rem s left)"
             timeout --signal=INT "$rem" ffmpeg -hide_banner -nostdin -loglevel warning \
               -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5 -rw_timeout 30000000 \
-              -i "$SRC" -vn -ac 1 -ar 44100 -c:a libmp3lame -b:a 32k \
+              -i "$SRC" -vn -ac 1 -ar 44100 -c:a libmp3lame -b:a 64k \
               -f mp3 -content_type audio/mpeg "$ICECAST_URL" || true
             sleep 3
           done
